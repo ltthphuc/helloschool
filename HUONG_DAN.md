@@ -1,4 +1,4 @@
-# Đọc Tiếng Anh — hướng dẫn
+# HelloSchool — hướng dẫn
 
 App luyện đọc tiếng Anh cho học sinh. Màn hình hiện chữ, em bấm 🎤 rồi đọc to. Điện thoại nhận diện giọng nói và so với chữ mẫu. Đọc đúng đủ số câu thì mở level tiếp theo.
 Là trang web cài được lên điện thoại (PWA), **miễn phí hoàn toàn**: không cần máy chủ, không cần tài khoản.
@@ -25,10 +25,10 @@ python -m http.server 8000
 
 ## Đưa lên mạng (GitHub Pages, miễn phí)
 
-1. Tạo repo mới, ví dụ `doctienganh`, trong tài khoản GitHub.
+1. Repo hiện tại: https://github.com/ltthphuc/helloschool (trang: https://ltthphuc.github.io/helloschool/).
 2. Tải lên toàn bộ file trong thư mục này (thư mục `kiem_thu` có thể bỏ).
 3. Vào Settings → Pages → Branch `main` → Save.
-4. Gửi link `https://<tài-khoản>.github.io/doctienganh/` (hoặc mã QR) cho học sinh.
+4. Gửi link `https://<tài-khoản>.github.io/helloschool/` (hoặc mã QR) cho học sinh.
 5. Học sinh mở bằng **Chrome** (Android) hoặc **Safari** (iPhone), rồi chọn "Thêm vào màn hình chính" để có biểu tượng như app.
 
 ## Soạn bài (`data.js`)

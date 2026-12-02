@@ -1,4 +1,4 @@
-/* Đọc Tiếng Anh — app luyện đọc: nhìn chữ, đọc, máy nhận diện giọng nói, đúng thì lên level. */
+/* HelloSchool — app luyện đọc: nhìn chữ, đọc, máy nhận diện giọng nói, đúng thì lên level. */
 (function () {
   'use strict';
   var VERSION = '1.0';

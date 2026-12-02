@@ -1,6 +1,6 @@
 {
-  "name": "Đọc Tiếng Anh",
-  "short_name": "Đọc TA",
+  "name": "HelloSchool",
+  "short_name": "HelloSchool",
   "description": "Luyện đọc tiếng Anh: nhìn chữ, đọc to, máy nhận diện giọng nói và cho lên level.",
   "start_url": "./index.html",
   "scope": "./",

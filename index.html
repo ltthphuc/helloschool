@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Đọc Tiếng Anh">
+<title>Đọc Tiếng Anh</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Màn hình chính ===== -->
+<section id="home" class="screen active">
+  <header class="top">
+    <h1>🗣️ Đọc Tiếng Anh</h1>
+    <button id="btnSettings" class="icon-btn" aria-label="Cài đặt">⚙️</button>
+  </header>
+  <div id="warn" class="warn hidden"></div>
+  <div class="hello">
+    <span id="helloText">Chào bạn!</span>
+    <span class="total">⭐ <b id="totalStars">0</b></span>
+  </div>
+  <div id="levels" class="levels"></div>
+  <p class="foot">Nhìn chữ – bấm 🎤 – đọc to rõ ràng. Đúng đủ <b id="passPct">80%</b> số câu để mở level tiếp theo.</p>
+</section>
+
+<!-- ===== Màn hình luyện đọc ===== -->
+<section id="play" class="screen">
+  <header class="top">
+    <button id="btnBack" class="icon-btn" aria-label="Quay lại">←</button>
+    <h2 id="playTitle">Level</h2>
+    <span id="playCount" class="count">1/10</span>
+  </header>
+  <div class="bar"><div id="barFill"></div></div>
+
+  <div class="card">
+    <div id="pic" class="pic"></div>
+    <div id="word" class="word"></div>
+    <div id="meaning" class="meaning"></div>
+    <div class="listen">
+      <button id="btnSay" class="pill">🔊 Nghe mẫu</button>
+      <button id="btnSlow" class="pill">🐢 Nghe chậm</button>
+    </div>
+  </div>
+
+  <div id="tries" class="tries"></div>
+  <button id="btnMic" class="mic" aria-label="Bấm để đọc">🎤</button>
+  <div id="micHint" class="mic-hint">Bấm 🎤 rồi đọc to</div>
+
+  <div id="feedback" class="feedback"></div>
+  <div class="actions">
+    <button id="btnSkip" class="ghost hidden">Bỏ qua câu này</button>
+    <button id="btnNext" class="primary hidden">Câu tiếp ➜</button>
+  </div>
+</section>
+
+<!-- ===== Kết quả level ===== -->
+<section id="result" class="screen">
+  <div class="result-box">
+    <div id="resEmoji" class="res-emoji">🎉</div>
+    <h2 id="resTitle">Hoàn thành!</h2>
+    <div id="resStars" class="res-stars"></div>
+    <p id="resText"></p>
+    <div id="resList" class="res-list"></div>
+    <div class="actions col">
+      <button id="btnNextLevel" class="primary">Sang level tiếp ➜</button>
+      <button id="btnRetry" class="ghost">↻ Luyện lại level này</button>
+      <button id="btnHome" class="ghost">🏠 Về danh sách level</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Cài đặt ===== -->
+<section id="settings" class="screen">
+  <header class="top">
+    <button id="btnSetBack" class="icon-btn" aria-label="Quay lại">←</button>
+    <h2>Cài đặt</h2><span></span>
+  </header>
+  <div class="form">
+    <label>Tên của em
+      <input id="inName" maxlength="40" placeholder="Ví dụ: Nguyễn Văn An - 6A1">
+    </label>
+    <label>Giọng đọc mẫu
+      <select id="inAccent">
+        <option value="en-US">Anh – Mỹ</option>
+        <option value="en-GB">Anh – Anh</option>
+      </select>
+    </label>
+    <label class="row"><input type="checkbox" id="inAutoSay"> Tự đọc mẫu khi sang câu mới</label>
+    <button id="btnTestMic" class="ghost">🎤 Thử micro (đọc bất kỳ câu nào)</button>
+    <div id="testMicOut" class="feedback"></div>
+    <hr>
+    <h3>Dành cho giáo viên</h3>
+    <button id="btnUnlock" class="ghost">🔓 Mở khóa mọi level (cần mã)</button>
+    <button id="btnReset" class="ghost danger">🗑️ Xóa tiến độ trên máy này</button>
+    <p class="small">Phiên bản <span id="ver"></span>. Nhận diện giọng nói dùng công cụ có sẵn của trình duyệt (Chrome / Safari), cần có mạng.</p>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="match.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

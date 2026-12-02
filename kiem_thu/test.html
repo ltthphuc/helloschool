@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Kiểm thử so khớp</title>
+<style>body{font-family:system-ui;padding:16px}.ok{color:#080}.bad{color:#c00;font-weight:bold}</style>
+</head><body>
+<h2>Kiểm thử match.js + data.js</h2>
+<pre id="out"></pre>
+<script src="../match.js"></script>
+<script src="../data.js"></script>
+<script>
+var out = [], fails = 0, total = 0;
+function check(name, cond) {
+  total++; if (!cond) fails++;
+  out.push((cond ? '<span class="ok">OK </span>' : '<span class="bad">SAI</span>') + ' ' + name);
+}
+function pass(target, alts, need) { return Match.judge(target, alts, need).pass; }
+
+// Đúng nguyên văn, khác hoa thường, dấu câu
+check('Hello = hello', pass('Hello', ['hello']));
+check('Thank you. = thank you', pass('Thank you.', ['Thank you']));
+check('Sai từ đơn', !pass('Cat', ['cut']));
+check('Rỗng thì sai', !pass('Cat', []));
+// Số
+check('three = 3', pass('three', ['3']));
+check('twenty-one = 21', pass('twenty-one', ['21']));
+check('I am 12 years old', pass('I am twelve years old.', ['I am 12 years old']));
+// Viết tắt
+check("I'm = I am", pass("I'm fine, thank you.", ['I am fine thank you']));
+check("can't = cannot", pass("I can't swim.", ['I cannot swim']));
+check("dấu nháy cong", pass("What's your name?", ['what’s your name']));
+// Đồng âm
+check('two = to', pass('two', ['to']));
+check('Goodbye = good bye', pass('Goodbye', ['good bye']));
+check('Good night = goodnight', pass('Good night', ['goodnight']));
+check('red = read', pass('red', ['read']));
+// Chọn phương án tốt nhất
+check('Lấy phương án tốt nhất', pass('sheep', ['ship', 'sheep']));
+// Câu dài: 80%
+check('Thiếu 1/6 từ vẫn qua (83%)', pass('My mother is a good teacher', ['my mother is good teacher'], 0.8));
+check('Thiếu 2/6 từ thì trượt', !pass('My mother is a good teacher', ['my mother good teacher'], 0.8));
+check('Câu ngắn ≤3 từ phải đúng hết', !pass('Good morning teacher', ['good morning'], 0.5));
+check('Lặp lại 1 từ vẫn qua', pass('Hello', ['hello hello']));
+check('Đọc bừa cả tràng thì trượt', !pass('I like apples', ['I like apples and bananas and oranges and grapes very much']));
+// Tô màu từng từ
+var r = Match.compareOne('I like red apples.', 'I like apples');
+check('Tô sai đúng từ "red"', r.words.map(function(w){return w.ok?1:0}).join('') === '1101');
+check('Từ dài lệch 1 chữ (colour/color qua đồng âm, favourite)', pass('My favourite colour is blue.', ['my favorite color is blue']));
+// Dữ liệu bài học
+check('Có ít nhất 6 level', LEVELS.length >= 6);
+LEVELS.forEach(function (lv, i) {
+  check('Level ' + (i + 1) + ' có ≥ 5 câu, câu nào cũng có tiếng Anh + nghĩa',
+    lv.items.length >= 5 && lv.items.every(function (it) { return it.en && it.vi; }));
+  // Câu mẫu đọc đúng nguyên văn phải luôn qua
+  check('Level ' + (i + 1) + ': đọc đúng nguyên văn thì qua',
+    lv.items.every(function (it) { return pass(it.en, [it.en]); }));
+});
+
+out.unshift('<b>' + (total - fails) + '/' + total + ' đạt</b>' + (fails ? ' — <span class="bad">' + fails + ' lỗi</span>' : ''));
+document.getElementById('out').innerHTML = out.join('\n');
+document.title = (fails ? 'FAIL ' : 'PASS ') + (total - fails) + '/' + total;
+</script>
+</body></html>

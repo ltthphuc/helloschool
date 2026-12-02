@@ -93,11 +93,20 @@
     return d[m][n];
   }
 
-  // Hai token có được coi là giống nhau không (từ dài cho lệch 1 chữ cái)
-  function same(a, b) {
-    if (a === b) return true;
-    if (a.length >= 6 && b.length >= 6 && editDist(a, b) <= 1) return true;
-    return false;
+  // Hai token có được coi là giống nhau không: phải trùng hẳn (đồng âm đã quy về 1 dạng).
+  // Không cho "gần giống" nữa: teacher ≠ teachers, brother ≠ brothers.
+  function same(a, b) { return a === b; }
+
+  // Tiếng ậm ừ không tính là từ thừa; lặp lại liền nhau (nói vấp) chỉ tính 1 lần
+  var FILLER = { uh: 1, um: 1, uhm: 1, er: 1, erm: 1, ah: 1, eh: 1, hmm: 1, mm: 1 };
+  function cleanHeard(h) {
+    var out = [];
+    h.forEach(function (x) {
+      if (FILLER[x]) return;
+      if (out.length && out[out.length - 1] === x) return;
+      out.push(x);
+    });
+    return out;
   }
 
   // Dãy con chung dài nhất: đánh dấu token nào của câu mẫu đã được nghe thấy
@@ -109,14 +118,14 @@
         L[i][j] = same(t[i], h[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
       }
     }
-    var hit = new Array(m).fill(false);
+    var hit = new Array(m).fill(false), hHit = new Array(n).fill(false);
     i = 0; j = 0;
     while (i < m && j < n) {
-      if (same(t[i], h[j])) { hit[i] = true; i++; j++; }
+      if (same(t[i], h[j])) { hit[i] = true; hHit[j] = true; i++; j++; }
       else if (L[i + 1][j] >= L[i][j + 1]) i++;
       else j++;
     }
-    return hit;
+    return { hit: hit, hHit: hHit };
   }
 
   // Từ ghép viết liền / viết rời: "good bye" ~ "goodbye", "class room" ~ "classroom"
@@ -139,24 +148,25 @@
     var disp = splitDisplay(target);
     var t = [], owner = [];
     disp.forEach(function (d, k) { d.tokens.forEach(function (x) { t.push(x); owner.push(k); }); });
-    var h = joinCompounds(t, tokens(heard));
-    var hit = lcsMatch(t, h);
+    var h = joinCompounds(t, cleanHeard(tokens(heard)));
+    var lm = lcsMatch(t, h), hit = lm.hit;
     var okTok = hit.filter(Boolean).length;
     var words = disp.map(function (d, k) {
       var mine = hit.filter(function (_, i) { return owner[i] === k; });
       return { text: d.text, ok: mine.length === 0 || mine.every(Boolean) };
     });
-    // Từ thừa (nói thêm): cho phép 2 từ (ví dụ "uh", lặp lại), nhiều hơn thì trừ điểm
-    // để học sinh không "đọc bừa cả tràng" mà vẫn được tính đúng
-    var extra = Math.max(0, h.length - okTok);
-    var score = t.length ? okTok / (t.length + Math.max(0, extra - 2) * 0.5) : 0;
-    return { score: Math.min(1, score), words: words, extra: extra, heard: heard };
+    // Từ thừa (nói thêm từ không có trong đề) bị trừ điểm như từ đọc sai:
+    // đề "Sorry" mà đọc "I am sorry" -> 1/3 -> sai
+    var extraWords = h.filter(function (_, j) { return !lm.hHit[j]; });
+    var extra = extraWords.length;
+    var score = t.length ? okTok / (t.length + extra) : 0;
+    return { score: Math.min(1, score), words: words, extra: extra, extraWords: extraWords, heard: heard };
   }
 
   /* So câu mẫu với nhiều phương án máy nghe được, lấy phương án tốt nhất.
-     need: tỉ lệ tối thiểu (0..1). Câu ≤ 3 từ bắt buộc đúng hết. */
+     need: tỉ lệ tối thiểu (0..1). Câu ≤ 3 từ bắt buộc đúng hết, không thừa từ. */
   function judge(target, alternatives, need) {
-    if (need == null) need = 0.8;
+    if (need == null) need = 0.85;
     var best = null;
     (alternatives || []).forEach(function (a) {
       var r = compareOne(target, a);

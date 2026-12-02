@@ -197,10 +197,11 @@
 
   function check(alts) {
     var it = cur();
-    var r = Match.judge(it.en, alts, CONFIG.passRate);
+    var r = Match.judge(it.en, alts, CONFIG.sentenceRate == null ? 0.85 : CONFIG.sentenceRate);
     P.used++;
     renderWord(r.words);
     var heard = '<div class="heard">Máy nghe được: “' + esc(r.heard || alts[0] || '') + '”</div>';
+    if (r.extra) heard += '<div class="no">Thừa từ: <b>' + esc(r.extraWords.join(' ')) + '</b> — chỉ đọc đúng chữ trên màn hình.</div>';
     if (r.pass) {
       finishItem(true);
       var praise = ['Tuyệt vời!', 'Giỏi quá!', 'Chính xác!', 'Đúng rồi!', 'Xuất sắc!'];
@@ -214,7 +215,7 @@
       renderTries();
       var head = r.score >= 0.5 ? 'Gần đúng rồi, thử lại nhé! (' + Math.round(r.score * 100) + '%)' : 'Chưa đúng, thử lại nhé!';
       $('feedback').innerHTML = '<div class="big no">' + head + '</div>' + heard +
-        '<div>Chú ý các từ màu đỏ. Bấm 🔊 để nghe mẫu.</div>';
+        (r.words.some(function (w) { return !w.ok; }) ? '<div>Chú ý các từ màu đỏ. Bấm 🔊 để nghe mẫu.</div>' : '');
       $('btnSkip').classList.remove('hidden');
     }
   }

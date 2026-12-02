@@ -35,10 +35,21 @@ check('red = read', pass('red', ['read']));
 // Chọn phương án tốt nhất
 check('Lấy phương án tốt nhất', pass('sheep', ['ship', 'sheep']));
 // Câu dài: 80%
-check('Thiếu 1/6 từ vẫn qua (83%)', pass('My mother is a good teacher', ['my mother is good teacher'], 0.8));
-check('Thiếu 2/6 từ thì trượt', !pass('My mother is a good teacher', ['my mother good teacher'], 0.8));
+check('Câu 6 từ thiếu 1 từ thì trượt (mức 85%)', !pass('My mother is a good teacher', ['my mother is good teacher'], 0.85));
+check('Câu 7 từ thiếu 1 từ vẫn qua (86%)', pass('I get up at six every morning', ['I get up at six every'], 0.85));
+check('Câu 7 từ thừa 1 từ vẫn qua', pass('I get up at six every morning', ['I get up at six every day morning'], 0.85));
+check('Câu 7 từ thừa 2 từ thì trượt', !pass('I get up at six every morning', ['so I get up at six every single morning'], 0.85));
 check('Câu ngắn ≤3 từ phải đúng hết', !pass('Good morning teacher', ['good morning'], 0.5));
 check('Lặp lại 1 từ vẫn qua', pass('Hello', ['hello hello']));
+// Thừa từ (lỗi thầy báo: đề "Sorry", đọc "I am sorry" vẫn được tính đúng)
+check('Sorry ≠ I am sorry', !pass('Sorry', ['I am sorry']));
+check("Sorry ≠ I'm sorry", !pass('Sorry', ["I'm sorry"]));
+check('Báo đúng từ thừa', Match.judge('Sorry', ['I am sorry']).extraWords.join(' ') === 'i am');
+check('Hello ≠ hello teacher', !pass('Hello', ['hello teacher']));
+check('Thank you ≠ thank you very much', !pass('Thank you', ['thank you very much']));
+check('Ậm ừ không tính là thừa: "um hello"', pass('Hello', ['um hello']));
+check('Từ gần giống không được tính: teacher ≠ teachers', !pass('teacher', ['teachers']));
+check('brother ≠ brothers', !pass('brother', ['brothers']));
 check('Đọc bừa cả tràng thì trượt', !pass('I like apples', ['I like apples and bananas and oranges and grapes very much']));
 // Tô màu từng từ
 var r = Match.compareOne('I like red apples.', 'I like apples');

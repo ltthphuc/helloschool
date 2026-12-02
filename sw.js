@@ -1,5 +1,5 @@
 /* Lưu sẵn giao diện để mở nhanh. Sửa bài (data.js) xong thì TĂNG số VERSION. */
-var VERSION = 'v2';
+var VERSION = 'v3';
 var CACHE = 'helloschool-' + VERSION;
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'match.js', 'data.js',
   'manifest.json', 'icon-192.png', 'icon-512.png'];

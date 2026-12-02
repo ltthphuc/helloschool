@@ -5,6 +5,9 @@
 
 var CONFIG = {
   passRate: 0.8,      // phải đọc đúng ≥ 80% số câu trong level mới mở level sau
+  sentenceRate: 0.85, // mỗi câu: phải khớp ≥ 85% (từ thiếu, sai, thừa đều trừ).
+                      // Câu ≤ 6 từ thực tế phải đúng hết; câu ≥ 7 từ được sai/thiếu/thừa 1 từ.
+                      // Câu ≤ 3 từ luôn phải đúng hết. Đặt 1 = mọi câu phải đúng tuyệt đối.
   tries: 3,           // mỗi câu được đọc tối đa 3 lần
   teacherCode: '2468' // mã giáo viên: mở khóa mọi level để kiểm tra bài
 };

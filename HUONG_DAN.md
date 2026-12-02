@@ -19,7 +19,7 @@ Là trang web cài được lên điện thoại (PWA), **miễn phí hoàn toà
 python -m http.server 8000
 ```
 - Mở http://localhost:8000 bằng Chrome và cho phép micro.
-- Kiểm thử: http://localhost:8000/kiem_thu/test.html (tiêu đề trang phải là `PASS 39/39`).
+- Kiểm thử: http://localhost:8000/kiem_thu/test.html (tiêu đề trang phải là `PASS 49/49`).
 
 Điện thoại **không** dùng được qua địa chỉ `http://192.168...` vì micro bắt buộc phải có https. Muốn thử trên điện thoại thì đưa lên GitHub Pages.
 
@@ -48,13 +48,13 @@ python -m http.server 8000
 ## Cách chấm
 
 - Máy trả về tối đa 5 phương án nghe được, app lấy phương án khớp nhất với câu mẫu.
-- Câu **≤ 3 từ phải đúng hết**. Câu dài cần đúng ≥ 80% số từ. Từ đọc sai được tô đỏ.
+- Câu **≤ 3 từ phải đúng hết, không được thừa từ** (đề "Sorry" mà đọc "I am sorry" là sai). Câu dài hơn: từ thiếu, sai, thừa đều trừ điểm, phải khớp ≥ `CONFIG.sentenceRate` (85%: câu ≤ 6 từ phải đúng hết, câu ≥ 7 từ được lệch 1 từ). Từ đọc sai được tô đỏ, từ thừa được báo riêng.
 - Coi là giống nhau:
   - từ đồng âm (two/to/too, red/read, colour/color…)
   - số viết bằng chữ số (3 = three, 21 = twenty-one)
   - viết tắt (I'm = I am, can't = cannot)
   - từ ghép viết liền hoặc rời (goodbye = good bye)
-- Nói thêm ≤ 2 từ thừa không bị trừ điểm. Nói thêm nhiều hơn thì bị trừ, để học sinh không đọc bừa cả tràng mà vẫn được tính đúng.
+- Không tính "gần giống": teacher ≠ teachers. Tiếng ậm ừ (uh, um) và lặp lại liền nhau (nói vấp) không bị tính là thừa.
 - Sao: đúng ngay lần đầu được 3 điểm, lần 2 được 2 điểm, lần 3 được 1 điểm. Tổng ≥ 90% điểm tối đa được ★★★, ≥ 70% được ★★, qua level được ★.
 - Lần đọc không nghe thấy gì thì không bị trừ lượt.
 

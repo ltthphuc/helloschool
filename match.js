@@ -172,6 +172,9 @@
     disp.forEach(function (d, k) { d.tokens.forEach(function (x) { t.push(x); owner.push(k); }); });
     var h = joinCompounds(t, cleanHeard(tokens(heard)));
     var lm = lcsMatch(t, h), hit = lm.hit;
+    // Mạo từ "a/an" đứng đầu (a pen, an elephant) đọc nhẹ nên máy hay bỏ sót:
+    // thiếu nó thì không trừ điểm. Đọc thành từ khác (the pen) vẫn bị tính là thừa từ.
+    if (t.length > 1 && (t[0] === 'a' || t[0] === 'an') && !hit[0]) hit[0] = true;
     var okTok = hit.filter(Boolean).length;
     var words = disp.map(function (d, k) {
       var mine = hit.filter(function (_, i) { return owner[i] === k; });

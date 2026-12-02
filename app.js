@@ -298,8 +298,11 @@
     P.used++; P.total++;
     renderWord(r.words);
     var heard = '<div class="heard">Máy nghe được: “' + esc(r.heard || alts[0] || '') + '”</div>';
-    if (r.extra) heard += '<div class="no">Thừa từ: <b>' + esc(r.extraWords.join(' ')) + '</b> — chỉ đọc đúng chữ trên màn hình.</div>';
+    // Đọc nhầm từ (pen -> ten) thì từ đó đã tô đỏ; chỉ báo "thừa" khi nói nhiều từ hơn số từ đọc sai
+    var nRed = r.words.filter(function (w) { return !w.ok; }).length;
+    if (r.extra > nRed) heard += '<div class="no">Thừa từ: <b>' + esc(r.extraWords.join(' ')) + '</b> — chỉ đọc đúng chữ trên màn hình.</div>';
     var hasRed = r.words.some(function (w) { return !w.ok; });
+    if (!r.pass) heard += aspTip(r.words);
     if (r.pass) {
       finishItem(true);
       var praise = ['Tuyệt vời!', 'Giỏi quá!', 'Chính xác!', 'Đúng rồi!', 'Xuất sắc!'];
@@ -317,6 +320,21 @@
       $('feedback').innerHTML = '<div class="big no">' + head + '</div>' + heard +
         (hasRed ? '<div>Chú ý các từ màu đỏ. Bấm 🔊 để nghe mẫu.</div>' : '');
     }
+  }
+
+  /* Gợi ý bật hơi: từ đọc sai bắt đầu bằng p / t / k / c cứng (pen, ten, cat).
+     Tiếng Việt đọc các âm này không bật hơi nên máy hay nghe nhầm (pen -> ten). */
+  function aspTip(words) {
+    for (var i = 0; i < words.length; i++) {
+      if (words[i].ok) continue;
+      var w = String(words[i].text).toLowerCase().replace(/^[^a-z]+/, '');
+      var m = /^(p|t|k|c)(?![hs])/.exec(w);
+      if (!m || (m[1] === 'c' && /^c[eiy]/.test(w))) continue;
+      var w0 = w.replace(/[^a-z'].*$/, '');
+      return '<div class="tip">💡 Âm <b>' + esc(m[1]) + '</b> đầu từ “' + esc(w0) +
+        '” phải <b>bật hơi mạnh</b>: để tờ giấy trước miệng, đọc thấy giấy rung là đúng.</div>';
+    }
+    return '';
   }
 
   function finishItem(ok) {

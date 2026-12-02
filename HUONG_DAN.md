@@ -74,7 +74,7 @@ Muốn thử mà không đụng dữ liệu thật: thêm `?backend=local` vào 
 python -m http.server 8000
 ```
 - Mở http://localhost:8000 bằng Chrome và cho phép micro.
-- Kiểm thử: http://localhost:8000/kiem_thu/test.html (tiêu đề trang phải là `PASS 94/94`).
+- Kiểm thử: http://localhost:8000/kiem_thu/test.html (tiêu đề trang phải là `PASS 102/102`).
 
 Điện thoại **không** dùng được qua địa chỉ `http://192.168...` vì micro bắt buộc phải có https.
 
@@ -92,7 +92,7 @@ python -m http.server 8000
 - **Không chèn level vào giữa danh sách** khi đã có học sinh học: bảng xếp hạng lưu theo số thứ tự level. Thêm level mới thì thêm vào **cuối**.
 - `CONFIG.passRate = 0.8`: phải đúng 80% số câu mới qua level. `tries = 3`: mỗi câu được đọc 3 lần.
 - `CONFIG.teacherCode`: mã mở mọi level trên 1 máy (⚙️ → Mở khóa). **Hãy đổi mã mặc định `2468`.**
-- Sửa bài xong, tăng `VERSION` trong `sw.js` (`'v4'` → `'v5'`) để máy học sinh lấy bản mới.
+- Sửa bài xong, tăng `VERSION` trong `sw.js` (`'v5'` → `'v6'`) để máy học sinh lấy bản mới.
 
 ## Cách chấm
 
@@ -110,8 +110,12 @@ python -m http.server 8000
   - số thứ tự (2nd = second)
   - viết tắt (I'm = I am)
   - từ ghép viết liền hoặc rời (goodbye = good bye)
+- Mạo từ **a/an đứng đầu** (a pen, an elephant) mà máy bỏ sót thì không trừ điểm. Đọc thành từ khác (the pen) vẫn sai.
 - Không tính "gần giống": teacher ≠ teachers. Tiếng ậm ừ (uh, um) và lặp lại liền nhau (nói vấp) không bị tính là thừa.
 - Lần đọc không nghe thấy gì thì không bị trừ lượt.
+- Từ đọc sai bắt đầu bằng **p / t / k / c** thì app nhắc **bật hơi mạnh**. Người Việt đọc các âm này không bật hơi nên máy hay nghe nhầm (pen → ten).
+
+**Soạn từ đơn**: nên viết kèm mạo từ (`a pen`, `my father`) thay vì `pen` đứng một mình. Từ đơn không có ngữ cảnh nên máy nhận diện dễ đoán nhầm sang từ hay gặp hơn (pen → ten).
 
 ## Giới hạn
 

@@ -149,3 +149,4 @@ button { font: inherit; cursor: pointer; border: 0; }
 .lvstat { display: grid; grid-template-columns: 1fr 80px 28px; gap: 8px; align-items: center; font-size: .85rem; padding: 3px 0; }
 .lvbar { height: 8px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
 .lvbar i { display: block; height: 100%; background: var(--ok); }
+.feedback .tip { background: #fefce8; border: 1px solid #fde047; color: #854d0e; border-radius: 10px; padding: 6px 10px; margin-top: 6px; font-size: .92rem; }

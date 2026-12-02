@@ -24,6 +24,15 @@ check('ten thousand = 10,000', pass2("It's ten thousand dong.", ['it is 10,000 d
 check("teachers' = teachers", pass2("Excuse me, where is the teachers' room?", ["excuse me where is the teacher's room"]));
 check('practise = practice', pass2("Let's practise speaking English.", ["let's practice speaking English"]));
 check('fifteen = 15', pass2('You have fifteen minutes left.', ['you have 15 minutes left']));
+// ----- Từ đơn có mạo từ (a pen) -----
+check('a pen = a pen', pass2('a pen', ['a pen']));
+check('a pen: máy bỏ sót "a" vẫn đúng', pass2('a pen', ['pen']));
+check('a pen ≠ ten', !pass2('a pen', ['ten']));
+check('a pen ≠ a ten', !pass2('a pen', ['a ten']));
+check('a pen ≠ the pen', !pass2('a pen', ['the pen']));
+check('an elephant = elephant', pass2('an elephant', ['elephant']));
+check('my father ≠ father (chỉ a/an được thiếu)', !pass2('my father', ['father']));
+check('Level 2 có "a pen"', LEVELS[1].items.some(function (it) { return it.en === 'a pen'; }));
 // ----- Bảng xếp hạng -----
 var H = HelloRank, DAY = H.DAY, NOW = Date.UTC(2026, 11, 2);
 var pA = { role: 'hs', name: 'Nguyễn Văn An', lop: '6A1' };

@@ -34,18 +34,18 @@ var LEVELS = [
     ]
   },
   {
-    title: 'Đồ dùng học tập', desc: 'Những vật quen thuộc trong lớp', icon: '🎒',
+    title: 'Đồ dùng học tập', desc: 'Những vật quen thuộc trong lớp (a pen, a book…)', icon: '🎒',
     items: [
-      { en: 'book', vi: 'quyển sách', pic: '📕' },
-      { en: 'pen', vi: 'bút mực', pic: '🖊️' },
-      { en: 'pencil', vi: 'bút chì', pic: '✏️' },
-      { en: 'ruler', vi: 'thước kẻ', pic: '📏' },
-      { en: 'bag', vi: 'cặp sách', pic: '🎒' },
-      { en: 'desk', vi: 'bàn học', pic: '🪑' },
-      { en: 'board', vi: 'cái bảng', pic: '🟩' },
-      { en: 'teacher', vi: 'giáo viên', pic: '👩‍🏫' },
-      { en: 'school', vi: 'trường học', pic: '🏫' },
-      { en: 'computer', vi: 'máy tính', pic: '💻' }
+      { en: 'a book', vi: 'một quyển sách', pic: '📕' },
+      { en: 'a pen', vi: 'một cái bút mực', pic: '🖊️' },
+      { en: 'a pencil', vi: 'một cái bút chì', pic: '✏️' },
+      { en: 'a ruler', vi: 'một cái thước kẻ', pic: '📏' },
+      { en: 'a bag', vi: 'một cái cặp sách', pic: '🎒' },
+      { en: 'a desk', vi: 'một cái bàn học', pic: '🪑' },
+      { en: 'the board', vi: 'cái bảng (trong lớp)', pic: '🟩' },
+      { en: 'a teacher', vi: 'một giáo viên', pic: '👩‍🏫' },
+      { en: 'my school', vi: 'trường của tôi', pic: '🏫' },
+      { en: 'a computer', vi: 'một cái máy tính', pic: '💻' }
     ]
   },
   {
@@ -66,30 +66,30 @@ var LEVELS = [
   {
     title: 'Con vật', desc: 'Tên các con vật', icon: '🐶',
     items: [
-      { en: 'dog', vi: 'con chó', pic: '🐶' },
-      { en: 'cat', vi: 'con mèo', pic: '🐱' },
-      { en: 'bird', vi: 'con chim', pic: '🐦' },
-      { en: 'fish', vi: 'con cá', pic: '🐟' },
-      { en: 'chicken', vi: 'con gà', pic: '🐔' },
-      { en: 'elephant', vi: 'con voi', pic: '🐘' },
-      { en: 'monkey', vi: 'con khỉ', pic: '🐒' },
-      { en: 'tiger', vi: 'con hổ', pic: '🐯' },
-      { en: 'rabbit', vi: 'con thỏ', pic: '🐰' },
-      { en: 'horse', vi: 'con ngựa', pic: '🐴' }
+      { en: 'a dog', vi: 'một con chó', pic: '🐶' },
+      { en: 'a cat', vi: 'một con mèo', pic: '🐱' },
+      { en: 'a bird', vi: 'một con chim', pic: '🐦' },
+      { en: 'a fish', vi: 'một con cá', pic: '🐟' },
+      { en: 'a chicken', vi: 'một con gà', pic: '🐔' },
+      { en: 'an elephant', vi: 'một con voi', pic: '🐘' },
+      { en: 'a monkey', vi: 'một con khỉ', pic: '🐒' },
+      { en: 'a tiger', vi: 'một con hổ', pic: '🐯' },
+      { en: 'a rabbit', vi: 'một con thỏ', pic: '🐰' },
+      { en: 'a horse', vi: 'một con ngựa', pic: '🐴' }
     ]
   },
   {
     title: 'Gia đình', desc: 'Các thành viên trong gia đình', icon: '👨‍👩‍👧',
     items: [
-      { en: 'father', vi: 'bố', pic: '👨' },
-      { en: 'mother', vi: 'mẹ', pic: '👩' },
-      { en: 'brother', vi: 'anh/em trai', pic: '👦' },
-      { en: 'sister', vi: 'chị/em gái', pic: '👧' },
-      { en: 'grandfather', vi: 'ông', pic: '👴' },
-      { en: 'grandmother', vi: 'bà', pic: '👵' },
-      { en: 'baby', vi: 'em bé', pic: '👶' },
-      { en: 'family', vi: 'gia đình', pic: '👨‍👩‍👧' },
       { en: 'my father', vi: 'bố của tôi', pic: '👨' },
+      { en: 'my mother', vi: 'mẹ của tôi', pic: '👩' },
+      { en: 'my brother', vi: 'anh/em trai của tôi', pic: '👦' },
+      { en: 'my sister', vi: 'chị/em gái của tôi', pic: '👧' },
+      { en: 'my grandfather', vi: 'ông của tôi', pic: '👴' },
+      { en: 'my grandmother', vi: 'bà của tôi', pic: '👵' },
+      { en: 'a baby', vi: 'một em bé', pic: '👶' },
+      { en: 'my family', vi: 'gia đình của tôi', pic: '👨‍👩‍👧' },
+      { en: 'my big brother', vi: 'anh trai của tôi', pic: '👦' },
       { en: 'my little sister', vi: 'em gái của tôi', pic: '👧' }
     ]
   },

@@ -1,5 +1,5 @@
 /* Lưu sẵn giao diện để mở nhanh. Sửa bài (data.js) xong thì TĂNG số VERSION. */
-var VERSION = 'v4';
+var VERSION = 'v5';
 var CACHE = 'helloschool-' + VERSION;
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'match.js', 'data.js', 'config.js', 'cloud.js',
   'vendor/firebase/firebase-app-compat.js', 'vendor/firebase/firebase-auth-compat.js', 'vendor/firebase/firebase-database-compat.js',

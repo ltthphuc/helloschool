@@ -30,7 +30,8 @@
     ['mr', 'mister'], ['mrs', 'missus'], ['dad', 'daddy'], ['tv', 'television'],
     ['week', 'weak'], ['wear', 'where'], ['whole', 'hole'], ['ant', 'aunt'],
     ['pair', 'pear'], ['night', 'knight'], ['hour', 'our'], ['tail', 'tale'],
-    ['sweet', 'suite'], ['fair', 'fare'], ['plane', 'plain'], ['dear', 'deer']
+    ['sweet', 'suite'], ['fair', 'fare'], ['plane', 'plain'], ['dear', 'deer'], ['practise', 'practice'], ['programme', 'program'],
+    ['centre', 'center'], ['theatre', 'theater'], ['metre', 'meter']
   ];
   var CANON = {};
   HOMO.forEach(function (g) { g.forEach(function (w) { CANON[w] = g[0]; }); });
@@ -47,8 +48,17 @@
       var r = n % 100;
       return ONES[Math.floor(n / 100)] + ' hundred' + (r ? ' ' + numWords(r) : '');
     }
+    if (n < 1000000) {
+      var k = n % 1000;
+      return numWords(Math.floor(n / 1000)) + ' thousand' + (k ? ' ' + numWords(k) : '');
+    }
     return null;
   }
+
+  var ORD = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth',
+    7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth', 11: 'eleventh', 12: 'twelfth',
+    13: 'thirteenth', 14: 'fourteenth', 15: 'fifteenth', 16: 'sixteenth', 17: 'seventeenth',
+    18: 'eighteenth', 19: 'nineteenth', 20: 'twentieth' };
 
   // Một từ (đã chữ thường) -> danh sách token chuẩn hóa
   function wordTokens(w) {
@@ -56,9 +66,21 @@
       .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
     if (!w) return [];
     if (CONTR[w]) return CONTR[w].split(' ');
-    // 1st, 2nd, 3rd...
+    // 1st, 2nd, 3rd... -> first, second, third
     var ord = w.match(/^(\d+)(st|nd|rd|th)$/);
-    if (ord) w = ord[1];
+    if (ord) {
+      var on = parseInt(ord[1], 10);
+      if (ORD[on]) return [ORD[on]];
+      w = ord[1];
+    }
+    // Giờ: 7:00 -> seven oclock, 9:30 -> nine thirty
+    var tm = w.match(/^(\d{1,2})[:.](\d{2})$/);
+    if (tm) {
+      var hh = numWords(parseInt(tm[1], 10)), mm = parseInt(tm[2], 10);
+      return (hh + ' ' + (mm === 0 ? 'oclock' : (mm < 10 ? 'oh ' : '') + numWords(mm))).split(' ');
+    }
+    // 10,000 -> 10000
+    if (/^\d{1,3}(,\d{3})+$/.test(w)) w = w.replace(/,/g, '');
     if (/^\d+$/.test(w)) {
       var nw = numWords(parseInt(w, 10));
       if (nw) return nw.split(' ').map(function (t) { return CANON[t] || t; });

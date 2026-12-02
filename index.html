@@ -14,22 +14,55 @@
 </head>
 <body>
 
+<!-- ===== Chọn người dùng ===== -->
+<section id="welcome" class="screen">
+  <div class="welcome-head">
+    <div class="logo">🗣️</div>
+    <h1>HelloSchool</h1>
+    <p>Luyện đọc tiếng Anh — nhìn chữ, đọc to, lên level!</p>
+  </div>
+  <h3 class="center">Bạn là ai?</h3>
+  <div class="roles">
+    <button class="role" data-role="hs"><span>🧑‍🎓</span>Học sinh</button>
+    <button class="role" data-role="gv"><span>👩‍🏫</span>Giáo viên</button>
+    <button class="role" data-role="anon"><span>🙈</span>Tự do<br><small>(ẩn danh)</small></button>
+  </div>
+  <div id="whoForm" class="form hidden">
+    <label>Họ và tên
+      <input id="inWhoName" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An">
+    </label>
+    <label id="lopWrap">Lớp
+      <input id="inWhoLop" maxlength="20" placeholder="Ví dụ: 6A1">
+    </label>
+    <button id="btnWhoGo" class="primary">Vào học ➜</button>
+  </div>
+  <p id="whoNote" class="small center">Chỉ người <b>nhập tên</b> mới có trong bảng xếp hạng. Chế độ tự do chỉ lưu tiến độ trên máy này.</p>
+  <div id="recentWrap" class="hidden">
+    <h3 class="center">Đã dùng trên máy này</h3>
+    <div id="recent" class="recent"></div>
+  </div>
+</section>
+
 <!-- ===== Màn hình chính ===== -->
-<section id="home" class="screen active">
+<section id="home" class="screen">
   <header class="top">
     <h1>🗣️ HelloSchool</h1>
-    <button id="btnSettings" class="icon-btn" aria-label="Cài đặt">⚙️</button>
+    <div class="top-btns">
+      <button id="btnRank" class="icon-btn" aria-label="Bảng xếp hạng">🏆</button>
+      <button id="btnSettings" class="icon-btn" aria-label="Cài đặt">⚙️</button>
+    </div>
   </header>
   <div id="warn" class="warn hidden"></div>
   <div class="hello">
-    <span id="helloText">Chào bạn!</span>
+    <span><span id="helloText">Chào bạn!</span> <button id="btnSwitch" class="link">Đổi</button></span>
     <span class="total">⭐ <b id="totalStars">0</b></span>
   </div>
-  <div id="levels" class="levels"></div>
+  <div id="syncNote" class="small center hidden"></div>
+  <div id="levels"></div>
   <p class="foot">Nhìn chữ – bấm 🎤 – đọc to rõ ràng. Đúng đủ <b id="passPct">80%</b> số câu để mở level tiếp theo.</p>
 </section>
 
-<!-- ===== Màn hình luyện đọc ===== -->
+<!-- ===== Luyện đọc ===== -->
 <section id="play" class="screen">
   <header class="top">
     <button id="btnBack" class="icon-btn" aria-label="Quay lại">←</button>
@@ -55,6 +88,7 @@
   <div id="feedback" class="feedback"></div>
   <div class="actions">
     <button id="btnSkip" class="ghost hidden">Bỏ qua câu này</button>
+    <button id="btnRetryItem" class="ghost hidden">🔁 Đọc lại câu này</button>
     <button id="btnNext" class="primary hidden">Câu tiếp ➜</button>
   </div>
 </section>
@@ -66,6 +100,7 @@
     <h2 id="resTitle">Hoàn thành!</h2>
     <div id="resStars" class="res-stars"></div>
     <p id="resText"></p>
+    <p id="resSync" class="small"></p>
     <div id="resList" class="res-list"></div>
     <div class="actions col">
       <button id="btnNextLevel" class="primary">Sang level tiếp ➜</button>
@@ -75,16 +110,36 @@
   </div>
 </section>
 
+<!-- ===== Bảng xếp hạng ===== -->
+<section id="rank" class="screen">
+  <header class="top">
+    <button id="btnRankBack" class="icon-btn" aria-label="Quay lại">←</button>
+    <h2>🏆 Bảng xếp hạng</h2>
+    <button id="btnRankReload" class="icon-btn" aria-label="Tải lại">↻</button>
+  </header>
+  <div class="tabs" id="rankDays">
+    <button data-d="7" class="on">7 ngày qua</button>
+    <button data-d="30">30 ngày qua</button>
+  </div>
+  <div class="chips" id="rankRole">
+    <button data-r="all" class="on">Tất cả</button>
+    <button data-r="hs">Học sinh</button>
+    <button data-r="gv">Giáo viên</button>
+  </div>
+  <p class="small center">Xếp theo số level đã vượt qua trong khoảng thời gian, rồi đến số sao.</p>
+  <div id="rankStatus" class="small center"></div>
+  <div id="rankList" class="rank-list"></div>
+  <div class="actions"><button id="btnRankMore" class="ghost hidden">Xem thêm ▾</button></div>
+</section>
+
 <!-- ===== Cài đặt ===== -->
 <section id="settings" class="screen">
   <header class="top">
     <button id="btnSetBack" class="icon-btn" aria-label="Quay lại">←</button>
-    <h2>Cài đặt</h2><span></span>
+    <h2>Cài đặt</h2><span class="spacer"></span>
   </header>
   <div class="form">
-    <label>Tên của em
-      <input id="inName" maxlength="40" placeholder="Ví dụ: Nguyễn Văn An - 6A1">
-    </label>
+    <div class="who-box"><span id="setWho"></span> <button id="btnSetSwitch" class="link">Đổi người dùng</button></div>
     <label>Giọng đọc mẫu
       <select id="inAccent">
         <option value="en-US">Anh – Mỹ</option>
@@ -96,14 +151,56 @@
     <div id="testMicOut" class="feedback"></div>
     <hr>
     <h3>Dành cho giáo viên</h3>
-    <button id="btnUnlock" class="ghost">🔓 Mở khóa mọi level (cần mã)</button>
-    <button id="btnReset" class="ghost danger">🗑️ Xóa tiến độ trên máy này</button>
+    <button id="btnAdmin" class="ghost">🔐 Quản trị</button>
+    <button id="btnUnlock" class="ghost">🔓 Mở khóa mọi level trên máy này (cần mã)</button>
+    <button id="btnReset" class="ghost danger">🗑️ Xóa tiến độ của người dùng này trên máy</button>
     <p class="small">Phiên bản <span id="ver"></span>. Nhận diện giọng nói dùng công cụ có sẵn của trình duyệt (Chrome / Safari), cần có mạng.</p>
   </div>
 </section>
 
+<!-- ===== Quản trị ===== -->
+<section id="admin" class="screen">
+  <header class="top">
+    <button id="btnAdmBack" class="icon-btn" aria-label="Quay lại">←</button>
+    <h2>🔐 Quản trị</h2>
+    <button id="btnAdmOut" class="icon-btn hidden" aria-label="Đăng xuất" title="Đăng xuất">⏏</button>
+  </header>
+  <div id="admLogin" class="form">
+    <label>Tài khoản <input id="inAdmUser" autocomplete="username" value=""></label>
+    <label>Mật khẩu <input id="inAdmPass" type="password" autocomplete="current-password"></label>
+    <button id="btnAdmLogin" class="primary">Đăng nhập</button>
+    <div id="admLoginMsg" class="no center"></div>
+  </div>
+  <div id="admPanel" class="hidden">
+    <div class="adm-filters">
+      <input id="fName" placeholder="🔍 Tìm tên…">
+      <select id="fRole"><option value="all">Mọi người</option><option value="hs">Học sinh</option><option value="gv">Giáo viên</option></select>
+      <select id="fLop"><option value="">Mọi lớp</option></select>
+      <select id="fLevel"><option value="">Mọi level</option></select>
+      <select id="fDays"><option value="0">Mọi lúc</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select>
+    </div>
+    <div id="admSum" class="small"></div>
+    <div class="adm-table-wrap"><table class="adm-table">
+      <thead><tr><th>#</th><th>Họ tên</th><th>Lớp</th><th>Số level</th><th>Cao nhất</th><th>Gần nhất</th></tr></thead>
+      <tbody id="admRows"></tbody>
+    </table></div>
+    <details class="adm-box">
+      <summary>📊 Số người qua từng level</summary>
+      <div id="admLevels"></div>
+    </details>
+    <div class="actions">
+      <button id="btnAdmReload" class="ghost">↻ Tải lại</button>
+      <button id="btnAdmCsv" class="ghost">⬇️ Xuất Excel (CSV)</button>
+      <button id="btnAdmPass" class="ghost">🔑 Đổi mật khẩu</button>
+    </div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script>if (window.HELLO_CONFIG && HELLO_CONFIG.backend === 'firebase' && !/[?&]backend=/.test(location.search)) { ['app', 'auth', 'database'].forEach(function (n) { document.write('<script src="vendor/firebase/firebase-' + n + '-compat.js"><\/script>'); }); }</script>
 <script src="data.js"></script>
 <script src="match.js"></script>
+<script src="cloud.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

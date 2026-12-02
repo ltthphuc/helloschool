@@ -91,3 +91,61 @@ button { font: inherit; cursor: pointer; border: 0; }
 .form hr { width: 100%; border: 0; border-top: 1px solid #cbd5e1; }
 .form h3 { margin: 0; font-size: 1rem; }
 .small { font-size: .8rem; color: var(--mut); }
+.center { text-align: center; }
+.no { color: var(--bad); }
+.word.xlong { font-size: 1.25rem; }
+.top-btns { display: flex; gap: 8px; }
+.spacer { width: 42px; }
+.link { background: none; color: var(--blue); text-decoration: underline; padding: 0 4px; font-size: .9rem; }
+
+/* Chọn người dùng */
+.welcome-head { text-align: center; padding: 28px 0 8px; }
+.welcome-head .logo { font-size: 3.5rem; }
+.welcome-head h1 { margin: 4px 0; color: var(--blue-d); font-size: 2rem; }
+.welcome-head p { margin: 0; color: var(--mut); }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+.role { background: #fff; border-radius: 16px; padding: 14px 6px; font-weight: 700; box-shadow: 0 2px 6px #0001; color: var(--ink); line-height: 1.3; }
+.role span { display: block; font-size: 2.2rem; }
+.role small { font-weight: 400; color: var(--mut); }
+.role.on { outline: 3px solid var(--blue); background: #e0eaff; }
+.recent { display: flex; flex-direction: column; gap: 8px; }
+
+/* Nhóm level */
+.tier { margin: 18px 4px 8px; font-size: 1rem; color: var(--blue-d); border-left: 4px solid var(--blue); padding-left: 8px; }
+.tier:first-child { margin-top: 4px; }
+
+/* Bảng xếp hạng */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: #dbe4f5; border-radius: 12px; padding: 4px; gap: 4px; }
+.tabs button { background: none; padding: 9px; border-radius: 9px; font-weight: 600; color: var(--mut); }
+.tabs button.on { background: #fff; color: var(--blue-d); box-shadow: 0 1px 3px #0002; }
+.chips { display: flex; gap: 8px; justify-content: center; margin: 10px 0 0; }
+.chips button { background: #fff; padding: 6px 14px; border-radius: 20px; box-shadow: 0 1px 3px #0001; }
+.chips button.on { background: var(--blue); color: #fff; }
+.rank-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.rk { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 1px 3px #0001; }
+.rk.me { outline: 2px solid var(--gold); background: #fffbeb; }
+.rk .pos { width: 34px; text-align: center; font-weight: 800; font-size: 1.15rem; color: var(--mut); }
+.rk .who { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.rk .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk small { color: var(--mut); font-size: .8rem; }
+.rk .sc { text-align: right; display: flex; flex-direction: column; white-space: nowrap; }
+.rk .sc b { font-size: 1.05rem; color: var(--blue-d); }
+.rk { padding: 8px 12px; }
+
+/* Quản trị */
+.who-box { background: #fff; border-radius: 12px; padding: 10px 12px; font-weight: 600; }
+.adm-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.adm-filters input, .adm-filters select { font: inherit; font-size: .9rem; padding: 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; min-width: 0; }
+.adm-filters input { grid-column: 1 / -1; }
+.adm-table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; margin-top: 8px; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.adm-table th, .adm-table td { padding: 7px 6px; border-bottom: 1px solid #eef2f7; text-align: left; vertical-align: top; }
+.adm-table th { background: #e0eaff; position: sticky; top: 0; }
+.adm-table tr[data-pid] { cursor: pointer; }
+.adm-table tr[data-pid]:hover { background: #f5f8ff; }
+.adm-table tr.det td { background: #f8fafc; font-size: .85rem; }
+.adm-box { background: #fff; border-radius: 12px; padding: 8px 12px; margin-top: 10px; }
+.adm-box summary { font-weight: 600; cursor: pointer; }
+.lvstat { display: grid; grid-template-columns: 1fr 80px 28px; gap: 8px; align-items: center; font-size: .85rem; padding: 3px 0; }
+.lvbar { height: 8px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
+.lvbar i { display: block; height: 100%; background: var(--ok); }

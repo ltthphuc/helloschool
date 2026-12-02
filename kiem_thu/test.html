@@ -6,12 +6,51 @@
 <pre id="out"></pre>
 <script src="../match.js"></script>
 <script src="../data.js"></script>
+<script src="../cloud.js"></script>
 <script>
 var out = [], fails = 0, total = 0;
 function check(name, cond) {
   total++; if (!cond) fails++;
   out.push((cond ? '<span class="ok">OK </span>' : '<span class="bad">SAI</span>') + ' ' + name);
 }
+function pass2(target, alts) { return Match.judge(target, alts, 0.85).pass; }
+// ----- So khớp: giờ, số thứ tự, hàng nghìn -----
+check('seven o\'clock = 7:00', pass2("The class starts at seven o'clock.", ['the class starts at 7:00']));
+check('nine thirty = 9:30', pass2('We have a break at nine thirty.', ['we have a break at 9:30']));
+check('eleven fifteen = 11:15', pass2('School finishes at eleven fifteen.', ['school finishes at 11:15']));
+check('second = 2nd', pass2('The office is on the second floor.', ['the office is on the 2nd floor']));
+check('first = 1st', pass2('Our class won the first prize.', ['our class won the 1st prize']));
+check('ten thousand = 10,000', pass2("It's ten thousand dong.", ['it is 10,000 dong']));
+check("teachers' = teachers", pass2("Excuse me, where is the teachers' room?", ["excuse me where is the teacher's room"]));
+check('practise = practice', pass2("Let's practise speaking English.", ["let's practice speaking English"]));
+check('fifteen = 15', pass2('You have fifteen minutes left.', ['you have 15 minutes left']));
+// ----- Bảng xếp hạng -----
+var H = HelloRank, DAY = H.DAY, NOW = Date.UTC(2026, 11, 2);
+var pA = { role: 'hs', name: 'Nguyễn Văn An', lop: '6A1' };
+check('Mã người dùng: không phân biệt hoa thường, khoảng trắng', H.profileId(pA) === H.profileId({ role: 'hs', name: '  nguyễn  văn AN ', lop: '6a1' }));
+check('Mã người dùng: khác lớp là người khác', H.profileId(pA) !== H.profileId({ role: 'hs', name: 'Nguyễn Văn An', lop: '6A2' }));
+check('Mã người dùng: GV khác HS cùng tên', H.profileId({ role: 'gv', name: 'Lan', lop: '' }) !== H.profileId({ role: 'hs', name: 'Lan', lop: '' }));
+var idA = H.profileId(pA), idB = H.profileId({ role: 'hs', name: 'Bình', lop: '7A' }), idC = H.profileId({ role: 'gv', name: 'Cô Lan', lop: '' });
+var users = {
+  u1: { p: {} }, u2: { p: {} }, u3: { p: {} }
+};
+users.u1.p[idA] = { name: 'Nguyễn Văn An', role: 'hs', lop: '6A1', t: NOW - DAY, pass: { 0: { t: NOW - DAY, first: NOW - 40 * DAY, stars: 2 }, 1: { t: NOW - 20 * DAY, first: NOW - 20 * DAY, stars: 3 } } };
+users.u2.p[idA] = { name: 'Nguyễn Văn An', role: 'hs', lop: '6A1', t: NOW, pass: { 0: { t: NOW - 2 * DAY, first: NOW - 2 * DAY, stars: 3 }, 2: { t: NOW - 2 * DAY, first: NOW - 2 * DAY, stars: 1 } } };
+users.u2.p[idB] = { name: 'Bình', role: 'hs', lop: '7A', t: NOW, pass: { 0: { t: NOW - 3 * DAY, first: NOW - 3 * DAY, stars: 3 }, 1: { t: NOW - 3 * DAY, first: NOW - 3 * DAY, stars: 3 } } };
+users.u3.p[idC] = { name: 'Cô Lan', role: 'gv', lop: '', t: NOW, pass: { 0: { t: NOW - 50 * DAY, first: NOW - 50 * DAY, stars: 3 } } };
+var people = H.aggregate(users);
+var A = people.filter(function (p) { return p.pid === idA; })[0];
+check('Gộp 1 người dùng 2 máy thành 1', people.length === 3 && A && Object.keys(A.pass).length === 3);
+check('Gộp: sao lấy cao nhất, lần đầu lấy sớm nhất', A.pass[0].stars === 3 && A.pass[0].first === NOW - 40 * DAY && A.pass[0].t === NOW - DAY);
+var r7 = H.rank(people, 7, NOW, 'all');
+check('7 ngày: An 2 level (0,2), Bình 2 level, GV cũ 50 ngày không có', r7.length === 2 && r7.every(function (x) { return x.count === 2; }));
+check('7 ngày: bằng số level thì nhiều sao hơn xếp trên (Bình 6⭐ > An 4⭐)', r7[0].name === 'Bình' && r7[1].stars === 4);
+var r30 = H.rank(people, 30, NOW, 'all');
+check('30 ngày: An 3 level đứng đầu', r30[0].name === 'Nguyễn Văn An' && r30[0].count === 3);
+check('Lọc chỉ giáo viên (mọi lúc)', H.rank(people, 0, NOW, 'gv').length === 1 && H.rank(people, 30, NOW, 'gv').length === 0);
+check('Lọc chỉ học sinh', H.rank(people, 30, NOW, 'hs').length === 2);
+check('Bỏ người không có tên', H.aggregate({ x: { p: { abc: { name: '', role: 'hs', t: 1, pass: { 0: { t: NOW, stars: 1 } } } } } }).length === 0);
+check('Có 20 level, đủ 3 nhóm độ khó', LEVELS.length === 20 && ['Cơ bản', 'Trung cấp', 'Nâng cao'].every(function (t) { return LEVELS.some(function (l) { return l.tier === t; }); }));
 function pass(target, alts, need) { return Match.judge(target, alts, need).pass; }
 
 // Đúng nguyên văn, khác hoa thường, dấu câu
